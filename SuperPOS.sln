@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SuperPOS", "SuperPOS\SuperPOS.csproj", "{CC21344E-A234-4997-ACD8-7E12345A4DEA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CC21344E-A234-4997-ACD8-7E12345A4DEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC21344E-A234-4997-ACD8-7E12345A4DEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC21344E-A234-4997-ACD8-7E12345A4DEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC21344E-A234-4997-ACD8-7E12345A4DEA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {805EEA6B-9961-4BD3-8B90-CEB4B9ECCC5D}
+	EndGlobalSection
+EndGlobal

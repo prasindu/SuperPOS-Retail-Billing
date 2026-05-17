@@ -1,0 +1,71 @@
+﻿<Window x:Class="SuperPOS.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="System &amp; Hardware Settings" Height="750" Width="500" WindowStartupLocation="CenterScreen" Background="#F4F6F9">
+
+    <Border Background="White" Margin="20" Padding="20" CornerRadius="10">
+        <StackPanel>
+            <TextBlock Text="SYSTEM SETTINGS" FontSize="20" FontWeight="Bold" Foreground="#2C3E50" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+            <!-- 1. Database Connection (Main ද Client ද කියලා අහනවා) -->
+            <Border Background="#E8F8F5" Padding="10" CornerRadius="8" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="Computer Network Role:" FontSize="14" FontWeight="Bold" Foreground="#16A085"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,5">
+                        <RadioButton x:Name="rbMainPC" Content="Main Server (This PC)" FontSize="14" IsChecked="True" Checked="NetworkRole_Changed" Margin="0,0,15,0"/>
+                        <RadioButton x:Name="rbClientPC" Content="Client Terminal" FontSize="14" Checked="NetworkRole_Changed"/>
+                    </StackPanel>
+
+                    <!-- Client කෙනෙක් නම් විතරයි මේ IP Box එක පෙන්වන්නේ -->
+                    <StackPanel x:Name="panelIP" Visibility="Collapsed" Margin="0,10,0,0">
+                        <TextBlock Text="Enter Main Server IP:" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBox x:Name="txtServerIP" FontSize="16" Padding="5" ToolTip="Ex: 192.168.1.100"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Printers -->
+            <TextBlock Text="Bill Receipt Printer:" FontSize="14" FontWeight="SemiBold"/>
+            <ComboBox x:Name="cmbBillPrinter" FontSize="16" Padding="5" Margin="0,5,0,15"/>
+
+            <TextBlock Text="Barcode Label Printer:" FontSize="14" FontWeight="SemiBold"/>
+            <ComboBox x:Name="cmbBarcodePrinter" FontSize="16" Padding="5" Margin="0,5,0,15"/>
+
+            <!-- 3. Paper & Greeting -->
+            <TextBlock Text="Bill Paper Size:" FontSize="14" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,5,0,15">
+                <RadioButton x:Name="rb58mm" Content="2-Inch (58mm)" FontSize="14" IsChecked="True" Margin="0,0,20,0"/>
+                <RadioButton x:Name="rb80mm" Content="3-Inch (80mm)" FontSize="14"/>
+            </StackPanel>
+
+            <TextBlock Text="Greeting Message:" FontSize="14" FontWeight="SemiBold"/>
+            <TextBox x:Name="txtGreeting" FontSize="16" Padding="5" Margin="0,5,0,20"/>
+
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="SAVE SETTINGS" Height="40" Background="#27AE60" Foreground="White" FontWeight="Bold" Margin="0,0,5,0" Click="BtnSave_Click"/>
+                <Button Grid.Column="1" Content="TEST PRINTERS" Height="40" Background="#3498DB" Foreground="White" FontWeight="Bold" Margin="5,0,0,0" Click="BtnTestPrint_Click"/>
+            </Grid>
+
+            <!-- 4. Scanner Diagnostic -->
+            <Border Background="#ECF0F1" Padding="15" CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="SCANNER DIAGNOSTIC" FontSize="14" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtScannerTest" FontSize="16" Padding="5" KeyDown="txtScannerTest_KeyDown"/>
+                    <TextBlock x:Name="lblScannerResult" Text="" FontSize="14" FontWeight="Bold" Margin="0,5,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 🔴 5. Manual Backup Button -->
+            <Border Background="#FDEDEC" Padding="15" CornerRadius="8" Margin="0,15,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="DATABASE BACKUP :" FontSize="16" FontWeight="Bold" Foreground="#C0392B" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <Button Content="BACKUP NOW" Height="40" Width="150" Background="#E74C3C" Foreground="White" FontWeight="Bold" FontSize="14" Click="BtnBackupNow_Click"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Border>
+</Window>

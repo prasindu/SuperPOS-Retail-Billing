@@ -1,0 +1,81 @@
+﻿<Window x:Class="SuperPOS.Views.SalesHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sales History &amp; Reprint" Height="600" Width="1000" WindowStartupLocation="CenterScreen" Background="#F4F6F9" Loaded="Window_Loaded">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Search & Filter Section -->
+        <Border Grid.Row="0" Background="White" Padding="15" CornerRadius="8" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Filter by Date:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <DatePicker x:Name="dpFilterDate" Width="150" SelectedDateChanged="dpFilterDate_SelectedDateChanged"/>
+                    <Button Content="TODAY" Margin="10,0,0,0" Padding="10,5" Background="#3498DB" Foreground="White" FontWeight="Bold" Click="BtnToday_Click"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Search Bill No:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBox x:Name="txtSearchBill" Width="200" Padding="5" TextChanged="txtSearchBill_TextChanged"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Data Section (Left: Invoices, Right: Items in Invoice) -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Invoices List -->
+            <Border Grid.Column="0" Background="White" Padding="10" CornerRadius="8" Margin="0,0,10,0">
+                <DockPanel>
+                    <TextBlock Text="INVOICES (BILLS)" DockPanel.Dock="Top" FontSize="16" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,10"/>
+                    <DataGrid x:Name="dgSales" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionChanged="dgSales_SelectionChanged" AlternatingRowBackground="#F9F9F9">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Bill No" Binding="{Binding BillNumber}" Width="*"/>
+                            <DataGridTextColumn Header="Date &amp; Time" Binding="{Binding SaleDate, StringFormat='yyyy-MM-dd HH:mm'}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Total (Rs)" Binding="{Binding NetAmount, StringFormat=N2}" Width="*"/>
+                            <DataGridTextColumn Header="Pay Mode" Binding="{Binding PaymentMode}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Invoice Details & Reprint -->
+            <Border Grid.Column="1" Background="White" Padding="10" CornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Text="BILL DETAILS" FontSize="16" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,10"/>
+
+                    <DataGrid Grid.Row="1" x:Name="dgDetails" AutoGenerateColumns="False" IsReadOnly="True" AlternatingRowBackground="#F9F9F9">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Item Name" Binding="{Binding Item.ItemName}" Width="2*"/>
+                            <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" Width="*"/>
+                            <DataGridTextColumn Header="Price" Binding="{Binding UnitPrice, StringFormat=N2}" Width="*"/>
+                            <DataGridTextColumn Header="Sub Total" Binding="{Binding SubTotal, StringFormat=N2}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button Grid.Row="2" Content="🖨️ REPRINT THIS BILL" Height="45" Background="#27AE60" Foreground="White" FontWeight="Bold" FontSize="16" Margin="0,15,0,0" Click="BtnReprint_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

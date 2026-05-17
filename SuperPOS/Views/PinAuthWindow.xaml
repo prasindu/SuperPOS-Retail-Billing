@@ -1,0 +1,12 @@
+﻿<Window x:Class="SuperPOS.Views.PinAuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Authorization" Height="200" Width="320" WindowStartupLocation="CenterScreen" Background="#F4F6F9" ResizeMode="NoResize">
+
+    <!-- 🔴 මෙතන Padding වෙනුවට Margin කියලා වෙනස් කළා -->
+    <StackPanel Margin="20">
+        <TextBlock Text="Enter Admin PIN to Continue:" FontSize="16" FontWeight="Bold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+        <PasswordBox x:Name="txtPin" FontSize="18" Padding="5" HorizontalContentAlignment="Center" Margin="0,0,0,20"/>
+        <Button Content="AUTHORIZE" Height="40" Background="#E74C3C" Foreground="White" FontWeight="Bold" Click="BtnAuthorize_Click"/>
+    </StackPanel>
+</Window>

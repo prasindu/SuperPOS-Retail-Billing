@@ -1,0 +1,39 @@
+﻿<Window x:Class="SuperPOS.Views.EndShiftWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="End Shift &amp; Day Settlement" Height="450" Width="400" WindowStartupLocation="CenterScreen" Background="#F4F6F9" ResizeMode="NoResize" Loaded="Window_Loaded">
+
+    <Border Background="White" Margin="20" Padding="20" CornerRadius="10">
+        <StackPanel>
+            <TextBlock Text="END SHIFT SETTLEMENT" FontSize="20" FontWeight="Bold" Foreground="#2C3E50" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Starting Float:" FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtFloat" Text="Rs. 0.00" FontSize="14" HorizontalAlignment="Right"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Total Cash Sales:" FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtCashSales" Text="Rs. 0.00" FontSize="14" HorizontalAlignment="Right" Foreground="Green"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Expected Cash:" FontSize="16" FontWeight="Bold" Foreground="#2980B9"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtExpectedCash" Text="Rs. 0.00" FontSize="16" FontWeight="Bold" HorizontalAlignment="Right" Foreground="#2980B9"/>
+            </Grid>
+
+            <TextBlock Text="Enter Actual Cash in Drawer (Rs):" FontSize="14" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtActualCash" FontSize="20" FontWeight="Bold" Padding="5" TextAlignment="Center" TextChanged="txtActualCash_TextChanged" Margin="0,0,0,15"/>
+
+            <TextBlock x:Name="lblDifference" Text="Difference: Rs. 0.00" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <Button Content="CLOSE SHIFT &amp; LOGOUT" Height="45" Background="#E74C3C" Foreground="White" FontWeight="Bold" FontSize="16" Click="BtnCloseShift_Click"/>
+        </StackPanel>
+    </Border>
+</Window>
